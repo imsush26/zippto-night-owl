@@ -1,0 +1,13 @@
+Question,Answer,Calculation
+1,"316,981",COUNT(*) from cleaned_delivered_orders
+2,"Bengaluru: ₹32,123,771.74; Mumbai: ₹29,164,027.49; Gurugram: ₹17,017,372.66; Hyderabad: ₹16,815,852.52",SUM(net_gmv) GROUP BY city_clean
+3,16.89%,night orders / all since-launch orders
+4,Night ₹475.08; Day ₹575.30,AVG(gmv) GROUP BY period
+5,Night 80.31%; Day 66.58%,AVG(delivered_minutes <= promised_minutes)
+6,Night ₹-21.52; Day ₹97.17,(direct contribution - allocated night store cost) / orders
+7,Hyderabad: ₹-52.14,city night contribution / night orders
+8,85.72% (7687/8968),customers with >=2 night orders / customers with >=1
+9,Night 2.72%; Day 1.81%,SUM(refund_gmv) / SUM(gmv)
+10,"3,702",duplicate order_id rows beyond first
+11,"102,224",created_at strings ending Z
+12,Free 0.7467; Control 0.6501; Lift 14.85%,night orders / assigned users; (free/control - 1)*100
